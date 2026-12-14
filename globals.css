@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* TEAM ALAF tasarım dili: siyah · antrasit · altın. Değerler "R G B" biçiminde (alfa kullanılabilsin diye). */
+:root {
+  --base: 9 9 11;          /* obsidian  #09090B */
+  --panel: 18 18 21;       /* anthracite #121215 */
+  --surface: 24 24 28;     /* #18181C */
+  --line: 39 39 42;        /* #27272A */
+  --ink: 244 244 245;
+  --mute: 161 161 170;
+  --dim: 113 113 122;
+  --gold-300: 243 229 171;
+  --gold-400: 229 193 88;
+  --gold-500: 212 175 55;
+  --gold-600: 181 148 40;
+  --glass-bg: 24 24 28;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --base: 244 244 246;
+  --panel: 255 255 255;
+  --surface: 250 250 251;
+  --line: 224 224 229;
+  --ink: 24 24 27;
+  --mute: 82 82 91;
+  --dim: 113 113 122;
+  --gold-300: 120 92 14;
+  --gold-400: 146 112 12;
+  --gold-500: 176 138 26;
+  --gold-600: 150 116 18;
+  --glass-bg: 255 255 255;
+  color-scheme: light;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  background-color: rgb(var(--base));
+  color: rgb(var(--ink));
+  font-family: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* iPhone çentik / ana ekran çubuğu güvenli alanları */
+.safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+.safe-top { padding-top: env(safe-area-inset-top); }
+
+.glass {
+  background: rgb(var(--glass-bg) / 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgb(var(--ink) / 0.07);
+}
+.glass-gold {
+  background: linear-gradient(145deg, rgb(var(--gold-500) / 0.12), rgb(var(--glass-bg) / 0.85));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgb(var(--gold-500) / 0.28);
+}
+.btn-gold {
+  background: linear-gradient(135deg, #E5C158 0%, #D4AF37 50%, #B59428 100%);
+  color: #09090B;
+  font-weight: 700;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-gold:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-gold:active:not(:disabled) { transform: scale(0.98); }
+.btn-gold:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.fade-in { animation: fadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.input {
+  width: 100%;
+  background: rgb(var(--base));
+  border: 1px solid rgb(var(--line));
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: rgb(var(--ink));
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input:focus { border-color: rgb(var(--gold-500)); }
+.input::placeholder { color: rgb(var(--dim)); }
+.input:disabled { opacity: 0.6; }
+/* iOS Safari odaklanınca yakınlaştırmasın: mobilde 16px */
+@media (max-width: 767px) { .input { font-size: 16px; } }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: rgb(var(--base)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--line)); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--gold-500)); }
+
+input[type="checkbox"] { accent-color: rgb(var(--gold-500)); }
+@media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
